@@ -38,35 +38,6 @@ The detector (`rx_detect.v`) is an overlapping Mealy FSM that sees the bits in t
 
 ---
 
-## System Architecture
-
-```text
-                  +--------------------------------------------------+
-
-                  |               TOP LEVEL MODULE                   |
-                  |                                                  |
-  i_clk --------->+---> [ Transmitter (tx_gen) ]                     |
-  i_rst --------->+          |                                       |
-  i_tx_ena_n ---->+          +--> o_tx_bit (Serial Stream)           |
-
-                  |                   |                              |
-                  |                   v                              |
-                  |     [ 9-Bit Overlapping Detector ]               |
-                  |                   |                              |
-                  |                   +--> match_pulse               |
-                  |                            |                     |
-                  |                            v                     |
-                  |     [ 1-Sec Timer & Hit Counter / Latch ] ------>+---> o_hit_count_valid
-
-                  |                            |                     |
-                  |                            v                     |
-                  |     [ Binary-to-BCD & 7-Segment Driver ] ------->+---> o_hit_count [NumDig*7-1:0]
-                  +--------------------------------------------------+
-
-```
-
----
-
 ## Sub-Module Breakdown
 
 1. **Transmitter (`tx_gen`)**
